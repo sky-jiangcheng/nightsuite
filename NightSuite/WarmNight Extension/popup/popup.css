@@ -215,17 +215,17 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* ---------- 深色模式 ---------- */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #161512;
-    --card: #1f1e1a;
-    --card-2: #282620;
+    --bg: #1c1b18;
+    --card: #2c2b26;
+    --card-2: #3a3830;
     --text: #ece7dc;
-    --text-sub: #b0aa99;
-    --text-faint: #847f6f;
-    --line: #2e2c25;
-    --line-strong: #3e3b32;
-    --accent: #c9a86a;
-    --accent-soft: rgba(201, 168, 106, 0.16);
-    --track: #3a372d;
+    --text-sub: #c9c2b2;
+    --text-faint: #8e8979;
+    --line: #3a382f;
+    --line-strong: #4a473c;
+    --accent: #d8b878;
+    --accent-soft: rgba(216, 184, 120, 0.18);
+    --track: #454238;
   }
-  textarea, .row.times input { background: #1a1915; }
+  textarea, .row.times input { background: #22211c; }
 }

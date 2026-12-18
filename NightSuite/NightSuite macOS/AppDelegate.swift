@@ -10,31 +10,20 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         buildWindow()
     }
 
-    // 冷色板
-    private let accent = NSColor(red: 0.239, green: 0.384, blue: 0.518, alpha: 1)
-    private let cardBg = NSColor(red: 0.984, green: 0.988, blue: 0.992, alpha: 1)
-    private let cardBorder = NSColor(red: 0.886, green: 0.910, blue: 0.933, alpha: 1)
-    private var titleColor: NSColor { effectiveTitleColor() }
-    private var bodyColor: NSColor { effectiveBodyColor() }
-    private let faintColor = NSColor(red: 0.545, green: 0.588, blue: 0.647, alpha: 1)
-
-    private func effectiveTitleColor() -> NSColor {
+    // 冷色板（深色下由系统语义色提供正确对比，不写死深色文字）
+    private let accent = NSColor(red: 0.30, green: 0.53, blue: 0.76, alpha: 1)
+    private var cardBg: NSColor {
         switch NSApp.effectiveAppearance.name {
         case .darkAqua, .vibrantDark:
-            return NSColor(red: 0.906, green: 0.933, blue: 0.957, alpha: 1)
+            return NSColor(red: 0.17, green: 0.17, blue: 0.18, alpha: 1)
         default:
-            return NSColor(red: 0.110, green: 0.141, blue: 0.188, alpha: 1)
+            return NSColor(red: 0.984, green: 0.988, blue: 0.992, alpha: 1)
         }
     }
-
-    private func effectiveBodyColor() -> NSColor {
-        switch NSApp.effectiveAppearance.name {
-        case .darkAqua, .vibrantDark:
-            return NSColor(red: 0.690, green: 0.733, blue: 0.776, alpha: 1)
-        default:
-            return NSColor(red: 0.357, green: 0.400, blue: 0.459, alpha: 1)
-        }
-    }
+    private var cardBorder: NSColor { .separatorColor }
+    private var titleColor: NSColor { .labelColor }
+    private var bodyColor: NSColor { .secondaryLabelColor }
+    private var faintColor: NSColor { .tertiaryLabelColor }
 
     private func buildWindow() {
         let vc = makeContentViewController()
@@ -52,6 +41,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let vc = NSViewController()
         let view = NSView()
         view.autoresizingMask = [.width, .height]
+        view.wantsLayer = true
+        view.layer?.backgroundColor = NSColor.windowBackgroundColor.cgColor
         vc.view = view
 
         let scroll = NSScrollView()
@@ -159,7 +150,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         badge.layer?.borderWidth = 1
         badge.layer?.cornerRadius = 12
         badge.translatesAutoresizingMaskIntoConstraints = false
-
         let badgeGlyph = NSTextField(labelWithString: "🌙")
         badgeGlyph.font = NSFont.systemFont(ofSize: 22)
         badgeGlyph.translatesAutoresizingMaskIntoConstraints = false
