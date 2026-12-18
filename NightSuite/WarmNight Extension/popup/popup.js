@@ -1,3 +1,5 @@
+const C = NightSuiteCommon;
+
 const DEFAULTS = {
   enabled: true,
   autoSchedule: true,
@@ -57,33 +59,13 @@ function readUI() {
 }
 
 function broadcast() {
-  chrome.tabs.query({}, (tabs) => {
-    (tabs || []).forEach((tab) => {
-      chrome.tabs.sendMessage(tab.id, { type: "WN_STATE_UPDATED", state }, () => {
-        void chrome.runtime.lastError;
-      });
-    });
-  });
+  C.broadcastState("WN_STATE_UPDATED", state);
 }
 
 function saveAndApply() {
   state = { ...DEFAULTS, ...readUI() };
   chrome.storage.sync.set(state, () => broadcast());
 }
-
-async function currentHost() {
-  return new Promise((resolve) => {
-    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-      const url = tabs[0] && tabs[0].url;
-      if (!url) return resolve("");
-      try { resolve(new URL(url).hostname); } catch (_) { resolve(""); }
-    });
-  });
-}
-
-els.warmth.addEventListener("input", () => els.warmthVal.textContent = els.warmth.value);
-els.brightness.addEventListener("input", () => els.brightnessVal.textContent = els.brightness.value);
-els.tintAlpha.addEventListener("input", () => els.tintAlphaVal.textContent = els.tintAlpha.value);
 
 function readWhitelist() {
   return els.whitelist.value.split("\n").map((s) => s.trim()).filter(Boolean);
@@ -102,8 +84,12 @@ function renderToggle(host) {
   els.toggleCurrent.classList.toggle("active", excluded);
 }
 
+els.warmth.addEventListener("input", () => els.warmthVal.textContent = els.warmth.value);
+els.brightness.addEventListener("input", () => els.brightnessVal.textContent = els.brightness.value);
+els.tintAlpha.addEventListener("input", () => els.tintAlphaVal.textContent = els.tintAlpha.value);
+
 els.toggleCurrent.addEventListener("click", async () => {
-  const host = await currentHost();
+  const host = await C.activeTabHost();
   if (!host) return;
   let list = readWhitelist();
   if (list.includes(host)) {
@@ -120,5 +106,5 @@ els.save.addEventListener("click", saveAndApply);
 chrome.storage.sync.get(DEFAULTS, async (saved) => {
   state = { ...DEFAULTS, ...saved };
   syncUI();
-  renderToggle(await currentHost());
+  renderToggle(await C.activeTabHost());
 });

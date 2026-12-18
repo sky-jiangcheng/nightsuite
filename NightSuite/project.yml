@@ -15,7 +15,9 @@ targets:
     type: application
     platform: macOS
     sources:
-      - NightSuite macOS
+      # 只纳入容器 App 源码；Main.storyboard 已由代码窗口替代，避免未绑定的 WebView 控制器
+      - path: NightSuite macOS/AppDelegate.swift
+      - path: NightSuite macOS/main.swift
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.example.nightsuite
       INFOPLIST_FILE: NightSuite macOS/Info.plist
@@ -50,6 +52,8 @@ targets:
         type: folder
       - path: DarkInvert Extension/_locales/zh_CN
         type: folder
+      # 共享公共逻辑（白名单/宿主/钳制/广播），随扩展资源一并打包
+      - path: shared/nightsuite-common.js
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.example.nightsuite.darkinvert
       INFOPLIST_FILE: DarkInvert Extension/Info.plist
@@ -81,6 +85,8 @@ targets:
         type: folder
       - path: WarmNight Extension/_locales/zh_CN
         type: folder
+      # 共享公共逻辑（白名单/宿主/钳制/广播），随扩展资源一并打包
+      - path: shared/nightsuite-common.js
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.example.nightsuite.warmnight
       INFOPLIST_FILE: WarmNight Extension/Info.plist

@@ -8,8 +8,10 @@
     <string>com.example.nightsuite</string>
     <key>CFBundleName</key>
     <string>NightSuite</string>
-    <key>NSMainStoryboardFile</key>
-    <string>Main</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
 </dict>

@@ -21,6 +21,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 EXTENSIONS = ["DarkInvert Extension", "WarmNight Extension"]
+SHARED_JS = os.path.join(ROOT, "shared", "nightsuite-common.js")
 
 REQUIRED_MANIFEST = ["manifest_version", "name", "version", "icons", "action",
                      "content_scripts", "background"]
@@ -95,6 +96,10 @@ for ext in EXTENSIONS:
             if os.path.exists(p):
                 r = subprocess.run([node, "--check", p], capture_output=True, text=True)
                 check(r.returncode == 0, f"[{ext}] JS 语法错误 {rel}: {r.stderr.strip()}")
+        # 共享公共逻辑单独校验一次
+        if os.path.exists(SHARED_JS):
+            r = subprocess.run([node, "--check", SHARED_JS], capture_output=True, text=True)
+            check(r.returncode == 0, f"[shared] JS 语法错误: {r.stderr.strip()}")
     else:
         notes.append(f"[{ext}] 未找到 node，跳过 JS 语法检查")
 

@@ -3,8 +3,10 @@
  * 思路：不反色，在 <html> 上叠一个暖色滤镜（sepia + hue-rotate + 亮度），
  * 再用一个半透明暖色 overlay 均匀压一层底色。
  * 支持按时间段自动切换：nightStart ~ nightEnd 之间用夜间色温，白天用偏冷/无色。
+ * 公共工具（白名单/宿主/时间校验/钳制等）来自 shared/nightsuite-common.js。
  */
 
+const C = NightSuiteCommon;
 const STYLE_ID = "__warm-night-style";
 const DEFAULTS = {
   enabled: true,
@@ -19,37 +21,13 @@ const DEFAULTS = {
 
 let state = { ...DEFAULTS };
 
-function currentHost() {
-  try { return location.hostname; } catch (_) { return ""; }
-}
-
-function normalizeWhitelist(list) {
-  return Array.isArray(list)
-    ? list.map((s) => String(s || "").trim().toLowerCase()).filter(Boolean)
-    : [];
-}
-
-function isWhitelisted(host) {
-  const h = host.toLowerCase();
-  return state.whitelist.some((entry) => h === entry || h.endsWith("." + entry));
-}
-
-function toMinutes(hhmm) {
-  const [h, m] = String(hhmm || "").split(":").map(Number);
-  return ((h || 0) * 60 + (m || 0)) % 1440;
-}
-
-function isValidTime(hhmm) {
-  return /^([01]?\d|2[0-3]):[0-5]\d$/.test(String(hhmm || ""));
-}
-
 function isNightNow() {
   if (!state.autoSchedule) return true; // 手动模式：一直按夜间强度
-  if (!isValidTime(state.nightStart) || !isValidTime(state.nightEnd)) return true;
+  if (!C.isValidTime(state.nightStart) || !C.isValidTime(state.nightEnd)) return true;
   const now = new Date();
   const cur = now.getHours() * 60 + now.getMinutes();
-  const start = toMinutes(state.nightStart);
-  const end = toMinutes(state.nightEnd);
+  const start = C.toMinutes(state.nightStart);
+  const end = C.toMinutes(state.nightEnd);
   if (start === end) return true;
   if (start < end) return cur >= start && cur < end;
   // 跨夜：20:00 -> 07:00
@@ -71,8 +49,8 @@ function apply() {
     document.documentElement.appendChild(style);
   }
 
-  const host = currentHost();
-  const active = state.enabled && !isWhitelisted(host) && isNightNow();
+  const host = C.currentHost();
+  const active = state.enabled && !C.isWhitelisted(host, state.whitelist) && isNightNow();
 
   if (!active) {
     style.textContent = "";
@@ -106,12 +84,12 @@ function apply() {
 
 function normalize(next) {
   const merged = { ...DEFAULTS, ...(next || {}) };
-  merged.whitelist = normalizeWhitelist(merged.whitelist);
-  merged.warmth = Math.min(100, Math.max(0, Number(merged.warmth) || 0));
+  merged.whitelist = C.normalizeWhitelist(merged.whitelist);
+  merged.warmth = C.clampNumber(merged.warmth, 0, 100, 0);
   merged.brightness = Number(merged.brightness) || DEFAULTS.brightness;
-  merged.tintAlpha = Math.min(100, Math.max(0, Number(merged.tintAlpha) || 0));
-  if (!isValidTime(merged.nightStart)) merged.nightStart = DEFAULTS.nightStart;
-  if (!isValidTime(merged.nightEnd)) merged.nightEnd = DEFAULTS.nightEnd;
+  merged.tintAlpha = C.clampNumber(merged.tintAlpha, 0, 100, 0);
+  if (!C.isValidTime(merged.nightStart)) merged.nightStart = DEFAULTS.nightStart;
+  if (!C.isValidTime(merged.nightEnd)) merged.nightEnd = DEFAULTS.nightEnd;
   return merged;
 }
 

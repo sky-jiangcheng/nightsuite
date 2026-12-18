@@ -1,3 +1,5 @@
+const C = NightSuiteCommon;
+
 const DEFAULTS = {
   enabled: true,
   brightness: 100,
@@ -52,14 +54,7 @@ function readUI() {
 }
 
 function broadcast() {
-  chrome.tabs.query({}, (tabs) => {
-    (tabs || []).forEach((tab) => {
-      chrome.tabs.sendMessage(tab.id, { type: "DI_STATE_UPDATED", state }, () => {
-        /* 忽略无 content script 的页面报错 */
-        void chrome.runtime.lastError;
-      });
-    });
-  });
+  C.broadcastState("DI_STATE_UPDATED", state);
 }
 
 function saveAndApply() {
@@ -68,30 +63,6 @@ function saveAndApply() {
     broadcast();
   });
 }
-
-async function currentHost() {
-  return new Promise((resolve) => {
-    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-      const url = tabs[0] && tabs[0].url;
-      if (!url) return resolve("");
-      try {
-        resolve(new URL(url).hostname);
-      } catch (_) {
-        resolve("");
-      }
-    });
-  });
-}
-
-els.brightness.addEventListener("input", () => {
-  els.brightnessVal.textContent = els.brightness.value;
-});
-els.contrast.addEventListener("input", () => {
-  els.contrastVal.textContent = els.contrast.value;
-});
-els.invert.addEventListener("input", () => {
-  els.invertVal.textContent = els.invert.value;
-});
 
 function readWhitelist() {
   return els.whitelist.value.split("\n").map((s) => s.trim()).filter(Boolean);
@@ -110,8 +81,18 @@ function renderToggle(host) {
   els.toggleCurrent.classList.toggle("active", excluded);
 }
 
+els.brightness.addEventListener("input", () => {
+  els.brightnessVal.textContent = els.brightness.value;
+});
+els.contrast.addEventListener("input", () => {
+  els.contrastVal.textContent = els.contrast.value;
+});
+els.invert.addEventListener("input", () => {
+  els.invertVal.textContent = els.invert.value;
+});
+
 els.toggleCurrent.addEventListener("click", async () => {
-  const host = await currentHost();
+  const host = await C.activeTabHost();
   if (!host) return;
   let list = readWhitelist();
   if (list.includes(host)) {
@@ -128,5 +109,5 @@ els.save.addEventListener("click", saveAndApply);
 chrome.storage.sync.get(DEFAULTS, async (saved) => {
   state = { ...DEFAULTS, ...saved };
   syncUI();
-  renderToggle(await currentHost());
+  renderToggle(await C.activeTabHost());
 });

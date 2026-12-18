@@ -4,8 +4,10 @@
  * 再对 img / picture / video / svg / canvas 二次反色（hue-rotate 180 + invert），
  * 避免图片颜色发灰发怪。
  * 偏好存在 chrome.storage.sync，popup 改动后主动发消息让页面重算。
+ * 公共工具（白名单/宿主/钳制等）来自 shared/nightsuite-common.js。
  */
 
+const C = NightSuiteCommon;
 const STYLE_ID = "__dark-invert-style";
 const DEFAULTS = {
   enabled: true,
@@ -17,25 +19,6 @@ const DEFAULTS = {
 };
 
 let state = { ...DEFAULTS };
-
-function currentHost() {
-  try {
-    return location.hostname;
-  } catch (_) {
-    return "";
-  }
-}
-
-function normalizeWhitelist(list) {
-  return Array.isArray(list)
-    ? list.map((s) => String(s || "").trim().toLowerCase()).filter(Boolean)
-    : [];
-}
-
-function isWhitelisted(host) {
-  const h = host.toLowerCase();
-  return state.whitelist.some((entry) => h === entry || h.endsWith("." + entry));
-}
 
 function buildFilter() {
   const b = state.brightness / 100;
@@ -53,8 +36,8 @@ function apply() {
     document.documentElement.appendChild(style);
   }
 
-  const host = currentHost();
-  const active = state.enabled && !isWhitelisted(host);
+  const host = C.currentHost();
+  const active = state.enabled && !C.isWhitelisted(host, state.whitelist);
 
   if (!active) {
     style.textContent = "";
@@ -75,10 +58,10 @@ function apply() {
 
 function normalize(next) {
   const merged = { ...DEFAULTS, ...(next || {}) };
-  merged.whitelist = normalizeWhitelist(merged.whitelist);
+  merged.whitelist = C.normalizeWhitelist(merged.whitelist);
   merged.brightness = Number(merged.brightness) || DEFAULTS.brightness;
   merged.contrast = Number(merged.contrast) || DEFAULTS.contrast;
-  merged.invert = Math.min(100, Math.max(0, Number(merged.invert) || 0));
+  merged.invert = C.clampNumber(merged.invert, 0, 100, 0);
   return merged;
 }
 

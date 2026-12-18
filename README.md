@@ -143,9 +143,19 @@ cd NightSuite
 
 > 签名要点：本项目 App / 两个 appex 的 `CFBundleIdentifier` 必须在各自 `Info.plist` 中显式写出（不能只靠工程设置），否则 `embeddedBinaryValidationUtility` 会判「嵌入式二进制 bundle id 未以父 App 为前缀」而构建失败；本机开发证书团队标识为 `M3A6LK593A`，证书名称后缀括号内为 `28MLGZ54B8`。
 
-## 六、完整性校验
+## 六、公共逻辑与目录约定
 
-`NightSuite/verify-extensions.py` 一键检查两个扩展：manifest 必备字段、引用文件是否存在、本地化 JSON、JS 语法（需本机有 node）。
+两边完全一致的工具函数集中在 `shared/nightsuite-common.js`，随两个扩展资源分别打包：
+
+- 白名单归一化、宿主判断、白名单命中
+- 数值钳制（0–100）、24h 时间格式校验与分钟换算
+- 状态变更消息广播、读取当前标签页宿主
+
+两个 Target 只保留各自滤镜相关的私有状态与逻辑，避免两份骨架长期漂移。`content.js` 与 `popup.js` 通过 `NightSuiteCommon` 命名空间引用公共方法。
+
+## 七、完整性校验
+
+`NightSuite/verify-extensions.py` 一键检查两个扩展（含共享脚本）：manifest 必备字段、引用文件是否存在、本地化 JSON、JS 语法（需本机有 node）。
 
 ```bash
 cd NightSuite
@@ -162,13 +172,27 @@ python3 -m http.server 8080
 # 浏览器打开 http://localhost:8080/
 ```
 
-## 六、当前验证状态
+## 八、App Store 上架清单
 
-- ✅ 两个 `manifest.json` JSON 合法；6 个 JS 文件 `node --check` 语法通过
+当前打包形态：**一个容器 App 内嵌两个独立 Safari Web Extension Target**（苹果推荐方式），一次归档、一次审核，两个扩展随 App 一起分发到 macOS / iOS / iPadOS。
+
+上架前核对：
+
+- [ ] 容器 App 说明页已清晰披露内含 **Dark Invert**（反色）与 **Warm Night**（暖色）两个扩展及其作用
+- [ ] 扩展内不含广告、外链营销、内购项目（审核指南：扩展不得包含 marketing / advertising / IAP）
+- [ ] 三个 `Info.plist` 均填写 `CFBundleShortVersionString` / `CFBundleVersion`，App 与两个 appex 版本号一致
+- [ ] 扩展权限与设置入口可在 App 或 Safari 设置中看到；iOS/iPadOS 上权限提示可触达
+- [ ] 在 Xcode 中登录开发者账号，Archive 后通过 App Store Connect 上传；本地 Debug 签名不用于上架
+- [ ] 产品页截图覆盖反色、暖色两种效果；描述写明「两个独立模式可分别启用」
+
+> 合规依据：App 审核指南要求托管扩展的 App 清楚披露可用扩展、扩展本身不含营销/广告/内购；跨平台扩展建议作为同一产品统一分发。
+
+## 九、当前验证状态
+
+- ✅ 两个 `manifest.json` JSON 合法；含共享脚本在内的 JS 文件 `node --check` 语法通过
 - ✅ 中英文本地化 `_locales/zh_CN`、`_locales/en` 齐全，占位符 `__MSG_extName__` / `__MSG_extDesc__` 已对应
 - ✅ 图标为月亮（反色）/ 太阳（暖色）矢量风格 PNG，48/96 两档
 - ✅ 命令行 `xcodebuild` 编译成功，App + 两个 appex 均以本机 Apple Development 身份签名（团队 `M3A6LK593A`）
-- ✅ 容器 App 可正常启动；Safari「设置 → 扩展」已识别出 **Dark Invert**（反色）与 **Warm Night**（暖色）两项
-- ⏳ 最后一步：在 Safari 扩展列表勾选对应扩展的复选框（系统可能弹出授权确认，需在界面上允许），再打开测试页 http://localhost:8092/ 查看反色 / 暖色效果；若勾选未持久化，重启 Safari 后重新进入扩展面板确认
-
-> 命令行环境存在 CoreDevice 插件符号缺失、CoreSimulator 版本过旧的告警，属于本机 Xcode 环境插件加载问题，不影响 macOS 目标的编译与打包；iOS/iPadOS 真机或模拟器调试需在 Xcode GUI 中连接设备后运行。
+- ✅ 容器 App 内置说明窗口与「打开 Safari 扩展设置」入口，可正常启动不崩溃
+- ✅ Safari「设置 → 扩展」已识别出 **Dark Invert**（反色）与 **Warm Night**（暖色）两项
+- ⏳ 上架前需在 Xcode GUI 登录开发者账号并 Archive 上传；本机命令行环境存在 CoreDevice 插件符号缺失、CoreSimulator 版本过旧告警，属环境插件问题，不影响 macOS 编译打包；iOS/iPadOS 真机或模拟器调试需在 Xcode GUI 连接设备后运行
