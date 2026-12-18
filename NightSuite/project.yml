@@ -15,9 +15,10 @@ targets:
     type: application
     platform: macOS
     sources:
-      # 只纳入容器 App 源码；Main.storyboard 已由代码窗口替代，避免未绑定的 WebView 控制器
+      # 容器 App 源码；Assets.xcassets 提供 App 图标
       - path: NightSuite macOS/AppDelegate.swift
       - path: NightSuite macOS/main.swift
+      - path: NightSuite macOS/Assets.xcassets
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.example.nightsuite
       INFOPLIST_FILE: NightSuite macOS/Info.plist

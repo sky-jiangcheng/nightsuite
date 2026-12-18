@@ -6,6 +6,8 @@
     <string>NightSuite</string>
     <key>CFBundleIdentifier</key>
     <string>com.example.nightsuite</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
     <key>CFBundleName</key>
     <string>NightSuite</string>
     <key>CFBundleShortVersionString</key>

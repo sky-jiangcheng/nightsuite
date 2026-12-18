@@ -16,6 +16,7 @@
 		79475785C2DE6399CC998BA1 /* nightsuite-common.js in Resources */ = {isa = PBXBuildFile; fileRef = 829763144F777A93F5110C38 /* nightsuite-common.js */; };
 		7C47D08901E1BC317D13EF9C /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 4163CFC3BCEF9BA70F24A520 /* manifest.json */; };
 		8A7F63024561B18C19AC91CA /* WarmNightExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C71BFD091A9E1A4F2D74EE8 /* WarmNightExtensionHandler.swift */; };
+		8D71575385CB882137F28BD4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F712BA3B043D79022DEA0D57 /* Assets.xcassets */; };
 		994AD269956472CB3BEE82C5 /* zh_CN in Resources */ = {isa = PBXBuildFile; fileRef = 25EF2AB6C9AD7489084E526E /* zh_CN */; };
 		9B222E583104A27D80A1C56A /* en in Resources */ = {isa = PBXBuildFile; fileRef = B15F19B25A0BE403BD6B8A15 /* en */; };
 		AAF5C241C860EEE85FC4878A /* DarkInvertExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 18282983B20ECBCA742D4D41 /* DarkInvertExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -89,6 +90,7 @@
 		BD4BB93A13A3D4371591D10F /* WarmNightExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WarmNightExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		CF24EB17D5EB19254DA4931C /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = content.js; sourceTree = "<group>"; };
 		EC73137592D27D16A0C25A36 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = "WarmNight Extension/icons"; sourceTree = SOURCE_ROOT; };
+		F712BA3B043D79022DEA0D57 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		FBC90F32EA77D17998FC0CFB /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -126,6 +128,7 @@
 			isa = PBXGroup;
 			children = (
 				FBC90F32EA77D17998FC0CFB /* AppDelegate.swift */,
+				F712BA3B043D79022DEA0D57 /* Assets.xcassets */,
 				902C91A26FD33971B070DEA8 /* main.swift */,
 			);
 			path = "NightSuite macOS";
@@ -207,6 +210,7 @@
 			buildConfigurationList = FCA33727D35605C1AC9BF9F2 /* Build configuration list for PBXNativeTarget "NightSuite" */;
 			buildPhases = (
 				472107F10BAD8C70D6EFCC22 /* Sources */,
+				4653E70F3C71742B65D39DA1 /* Resources */,
 				03C0EF5B70104949A65E1235 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -277,6 +281,14 @@
 				0208D13318CD2AB4CAEE6B71 /* nightsuite-common.js in Resources */,
 				F589F20B964F35E903F1FE18 /* popup in Resources */,
 				B53342ABE9F308EBDC26B484 /* zh_CN in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4653E70F3C71742B65D39DA1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8D71575385CB882137F28BD4 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
