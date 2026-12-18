@@ -1,7 +1,7 @@
 import Cocoa
 
 /// 主 App 仅作为两个 Safari Extension 的容器。
-/// 本窗口负责：品牌头部、双扩展简介、分步启用指引、直达 Safari 扩展设置。
+/// 视觉方向：冷感、克制、分层、正式，服务于「减弱屏幕光、护眼」。
 class AppDelegate: NSObject, NSApplicationDelegate {
 
     var window: NSWindow?
@@ -10,13 +10,31 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         buildWindow()
     }
 
-    // 品牌色
-    private let brandTop = NSColor(red: 0.357, green: 0.424, blue: 1.0, alpha: 1)
-    private let brandBottom = NSColor(red: 0.486, green: 0.357, blue: 1.0, alpha: 1)
-    private let cardBg = NSColor(red: 0.17, green: 0.17, blue: 0.21, alpha: 1)
-    private let cardBorder = NSColor(red: 0.27, green: 0.27, blue: 0.32, alpha: 1)
-    private let cardTitle = NSColor(red: 0.92, green: 0.92, blue: 0.96, alpha: 1)
-    private let cardBody = NSColor(red: 0.72, green: 0.72, blue: 0.78, alpha: 1)
+    // 冷色板
+    private let accent = NSColor(red: 0.239, green: 0.384, blue: 0.518, alpha: 1)
+    private let cardBg = NSColor(red: 0.984, green: 0.988, blue: 0.992, alpha: 1)
+    private let cardBorder = NSColor(red: 0.886, green: 0.910, blue: 0.933, alpha: 1)
+    private var titleColor: NSColor { effectiveTitleColor() }
+    private var bodyColor: NSColor { effectiveBodyColor() }
+    private let faintColor = NSColor(red: 0.545, green: 0.588, blue: 0.647, alpha: 1)
+
+    private func effectiveTitleColor() -> NSColor {
+        switch NSApp.effectiveAppearance.name {
+        case .darkAqua, .vibrantDark:
+            return NSColor(red: 0.906, green: 0.933, blue: 0.957, alpha: 1)
+        default:
+            return NSColor(red: 0.110, green: 0.141, blue: 0.188, alpha: 1)
+        }
+    }
+
+    private func effectiveBodyColor() -> NSColor {
+        switch NSApp.effectiveAppearance.name {
+        case .darkAqua, .vibrantDark:
+            return NSColor(red: 0.690, green: 0.733, blue: 0.776, alpha: 1)
+        default:
+            return NSColor(red: 0.357, green: 0.400, blue: 0.459, alpha: 1)
+        }
+    }
 
     private func buildWindow() {
         let vc = makeContentViewController()
@@ -45,33 +63,33 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let content = NSStackView()
         content.orientation = .vertical
         content.alignment = .width
-        content.spacing = 14
+        content.spacing = 16
         content.translatesAutoresizingMaskIntoConstraints = false
         scroll.documentView = content
 
-        // 品牌头部
-        let hero = makeHero()
-        content.addArrangedSubview(hero)
+        // MARK: 头部（细线分隔，无大色块）
+        let header = makeHeader()
+        content.addArrangedSubview(header)
 
-        // 双扩展卡片
+        // MARK: 双扩展卡片
         let darkCard = makeExtCard(
             badge: "🌙",
             title: "Dark Invert",
-            desc: "整页反色，图片 / 视频二次反色；可调亮度、对比度与反色强度。"
+            desc: "整页反色，图片 / 视频二次反色；可调亮度、对比度与反色强度，压低屏幕亮度。"
         )
         let warmCard = makeExtCard(
             badge: "🌅",
             title: "Warm Night",
-            desc: "暖色夜览，叠加暖黄 / 琥珀滤镜；可按时间段自动切换冷暖。"
+            desc: "柔和暖光滤镜，降低刺眼反光；可按时间段自动切换冷暖。"
         )
         content.addArrangedSubview(darkCard)
         content.addArrangedSubview(warmCard)
 
-        // 步骤卡片
+        // MARK: 步骤卡片
         let stepsCard = makeStepsCard()
         content.addArrangedSubview(stepsCard)
 
-        // 按钮行
+        // MARK: 按钮行
         let buttonRow = NSStackView()
         buttonRow.orientation = .horizontal
         buttonRow.spacing = 12
@@ -95,7 +113,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             "每个扩展的开关、强度与白名单都在其弹窗内调整；改动即时生效，无需重启 Safari。"
         )
         footer.font = NSFont.systemFont(ofSize: 11)
-        footer.textColor = .tertiaryLabelColor
+        footer.textColor = faintColor
         footer.alignment = .center
         footer.isBezeled = false
         footer.drawsBackground = false
@@ -109,8 +127,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             content.bottomAnchor.constraint(equalTo: scroll.bottomAnchor),
             content.widthAnchor.constraint(equalTo: scroll.widthAnchor),
 
-            hero.leadingAnchor.constraint(equalTo: content.leadingAnchor),
-            hero.trailingAnchor.constraint(equalTo: content.trailingAnchor),
+            header.leadingAnchor.constraint(equalTo: content.leadingAnchor),
+            header.trailingAnchor.constraint(equalTo: content.trailingAnchor),
 
             darkCard.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: pad),
             darkCard.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -pad),
@@ -119,7 +137,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             stepsCard.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: pad),
             stepsCard.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -pad),
 
-            buttonRow.topAnchor.constraint(equalTo: stepsCard.bottomAnchor, constant: 8),
+            buttonRow.topAnchor.constraint(equalTo: stepsCard.bottomAnchor, constant: 6),
             footer.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: pad),
             footer.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -pad),
             footer.bottomAnchor.constraint(equalTo: content.bottomAnchor, constant: -16)
@@ -130,39 +148,51 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: - 子视图构造
 
-    private func makeHero() -> NSView {
-        let box = HeroView(brandTop: brandTop, brandBottom: brandBottom)
+    private func makeHeader() -> NSView {
+        let box = NSView()
+        box.translatesAutoresizingMaskIntoConstraints = false
 
-        let badge = NSTextField(labelWithString: "🌙")
-        badge.font = NSFont.systemFont(ofSize: 34)
+        let badge = NSView()
+        badge.wantsLayer = true
+        badge.layer?.backgroundColor = cardBg.cgColor
+        badge.layer?.borderColor = cardBorder.cgColor
+        badge.layer?.borderWidth = 1
+        badge.layer?.cornerRadius = 12
         badge.translatesAutoresizingMaskIntoConstraints = false
-        box.addSubview(badge)
+
+        let badgeGlyph = NSTextField(labelWithString: "🌙")
+        badgeGlyph.font = NSFont.systemFont(ofSize: 22)
+        badgeGlyph.translatesAutoresizingMaskIntoConstraints = false
+        badge.addSubview(badgeGlyph)
 
         let title = NSTextField(labelWithString: "NightSuite")
-        title.font = NSFont.boldSystemFont(ofSize: 24)
-        title.textColor = .white
+        title.font = NSFont.boldSystemFont(ofSize: 22)
+        title.textColor = titleColor
         title.translatesAutoresizingMaskIntoConstraints = false
-        box.addSubview(title)
 
-        let subtitle = NSTextField(wrappingLabelWithString: "夜间模式双扩展 · 反色护眼 + 暖色夜览")
+        let subtitle = NSTextField(wrappingLabelWithString: "夜间模式双扩展 · 反色护眼 + 柔和暖光，克制屏幕光线")
         subtitle.font = NSFont.systemFont(ofSize: 13)
-        subtitle.textColor = NSColor.white.withAlphaComponent(0.85)
+        subtitle.textColor = bodyColor
         subtitle.translatesAutoresizingMaskIntoConstraints = false
+
+        box.addSubview(badge)
+        box.addSubview(title)
         box.addSubview(subtitle)
 
         NSLayoutConstraint.activate([
-            badge.leadingAnchor.constraint(equalTo: box.leadingAnchor, constant: 28),
+            badge.leadingAnchor.constraint(equalTo: box.leadingAnchor),
             badge.centerYAnchor.constraint(equalTo: box.centerYAnchor),
-            badge.widthAnchor.constraint(equalToConstant: 48),
-            badge.heightAnchor.constraint(equalToConstant: 48),
+            badge.widthAnchor.constraint(equalToConstant: 46),
+            badge.heightAnchor.constraint(equalToConstant: 46),
+            badgeGlyph.centerXAnchor.constraint(equalTo: badge.centerXAnchor),
+            badgeGlyph.centerYAnchor.constraint(equalTo: badge.centerYAnchor),
 
             title.leadingAnchor.constraint(equalTo: badge.trailingAnchor, constant: 14),
-            title.topAnchor.constraint(equalTo: box.topAnchor, constant: 26),
+            title.topAnchor.constraint(equalTo: box.topAnchor, constant: 6),
             subtitle.leadingAnchor.constraint(equalTo: title.leadingAnchor),
-            subtitle.topAnchor.constraint(equalTo: title.bottomAnchor, constant: 4),
-            subtitle.trailingAnchor.constraint(equalTo: box.trailingAnchor, constant: -28),
-
-            box.heightAnchor.constraint(equalToConstant: 118)
+            subtitle.topAnchor.constraint(equalTo: title.bottomAnchor, constant: 3),
+            subtitle.trailingAnchor.constraint(equalTo: box.trailingAnchor),
+            subtitle.bottomAnchor.constraint(equalTo: box.bottomAnchor, constant: -6)
         ])
         return box
     }
@@ -176,33 +206,33 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         card.cornerRadius = 14
 
         let badgeLabel = NSTextField(labelWithString: badge)
-        badgeLabel.font = NSFont.systemFont(ofSize: 22)
+        badgeLabel.font = NSFont.systemFont(ofSize: 20)
         badgeLabel.translatesAutoresizingMaskIntoConstraints = false
         card.contentView?.addSubview(badgeLabel)
 
         let titleLabel = NSTextField(labelWithString: title)
         titleLabel.font = NSFont.boldSystemFont(ofSize: 14)
-        titleLabel.textColor = cardTitle
+        titleLabel.textColor = titleColor
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
         card.contentView?.addSubview(titleLabel)
 
         let descLabel = NSTextField(wrappingLabelWithString: desc)
         descLabel.font = NSFont.systemFont(ofSize: 12.5)
-        descLabel.textColor = cardBody
+        descLabel.textColor = bodyColor
         descLabel.translatesAutoresizingMaskIntoConstraints = false
         card.contentView?.addSubview(descLabel)
 
         NSLayoutConstraint.activate([
             badgeLabel.leadingAnchor.constraint(equalTo: card.contentView!.leadingAnchor, constant: 14),
             badgeLabel.centerYAnchor.constraint(equalTo: card.contentView!.centerYAnchor),
-            badgeLabel.widthAnchor.constraint(equalToConstant: 34),
+            badgeLabel.widthAnchor.constraint(equalToConstant: 32),
 
             titleLabel.leadingAnchor.constraint(equalTo: badgeLabel.trailingAnchor, constant: 10),
             titleLabel.topAnchor.constraint(equalTo: card.contentView!.topAnchor, constant: 13),
             descLabel.leadingAnchor.constraint(equalTo: titleLabel.leadingAnchor),
             descLabel.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 3),
             descLabel.trailingAnchor.constraint(equalTo: card.contentView!.trailingAnchor, constant: -14),
-            descLabel.widthAnchor.constraint(equalTo: card.contentView!.widthAnchor, constant: -58),
+            descLabel.widthAnchor.constraint(equalTo: card.contentView!.widthAnchor, constant: -56),
             descLabel.bottomAnchor.constraint(equalTo: card.contentView!.bottomAnchor, constant: -13)
         ])
         return card
@@ -225,7 +255,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         let stepsTitle = NSTextField(labelWithString: "启用步骤")
         stepsTitle.font = NSFont.boldSystemFont(ofSize: 13)
-        stepsTitle.textColor = cardTitle
+        stepsTitle.textColor = titleColor
         stack.addArrangedSubview(stepsTitle)
 
         let steps: [(String, String)] = [
@@ -247,7 +277,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
             let textLabel = NSTextField(wrappingLabelWithString: text)
             textLabel.font = NSFont.systemFont(ofSize: 12.5)
-            textLabel.textColor = cardBody
+            textLabel.textColor = bodyColor
             textLabel.lineBreakMode = .byWordWrapping
             textLabel.translatesAutoresizingMaskIntoConstraints = false
             row.addArrangedSubview(textLabel)
@@ -268,7 +298,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private func makeNumberBadge(_ num: String) -> NSView {
         let badge = NSView()
         badge.wantsLayer = true
-        badge.layer?.backgroundColor = NSColor(red: 0.45, green: 0.52, blue: 1.0, alpha: 1).cgColor
+        badge.layer?.backgroundColor = accent.cgColor
         badge.layer?.cornerRadius = 10
         badge.translatesAutoresizingMaskIntoConstraints = false
 
@@ -299,29 +329,5 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         if FileManager.default.fileExists(atPath: safariUrl.path) {
             NSWorkspace.shared.openApplication(at: safariUrl, configuration: NSWorkspace.OpenConfiguration())
         }
-    }
-}
-
-/// 品牌渐变头部视图，渐变图层随视图尺寸自适应。
-private final class HeroView: NSView {
-    private let gradientLayer = CAGradientLayer()
-
-    init(brandTop: NSColor, brandBottom: NSColor) {
-        super.init(frame: .zero)
-        wantsLayer = true
-        gradientLayer.colors = [brandTop.cgColor, brandBottom.cgColor]
-        gradientLayer.startPoint = CGPoint(x: 0, y: 0)
-        gradientLayer.endPoint = CGPoint(x: 1, y: 1)
-        layer?.addSublayer(gradientLayer)
-        layer?.backgroundColor = brandTop.cgColor
-    }
-
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-
-    override func layout() {
-        super.layout()
-        gradientLayer.frame = bounds
     }
 }
