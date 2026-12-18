@@ -21,6 +21,8 @@ const els = {
   invertVal: $("invertVal"),
   excludeImages: $("excludeImages"),
   whitelist: $("whitelist"),
+  whitelistToggle: $("whitelistToggle"),
+  whitelistBody: $("whitelistBody"),
   toggleCurrent: $("toggleCurrent"),
   save: $("save")
 };
@@ -57,8 +59,14 @@ function broadcast() {
   C.broadcastState("DI_STATE_UPDATED", state);
 }
 
-function saveAndApply() {
+/** 读取当前 UI 合并进 state 并即时广播到页面（滑块/开关拖动即生效）。 */
+function applyLive() {
   state = { ...DEFAULTS, ...readUI() };
+  broadcast();
+}
+
+function saveAndApply() {
+  applyLive();
   chrome.storage.sync.set(state, () => {
     broadcast();
   });
@@ -81,14 +89,27 @@ function renderToggle(host) {
   els.toggleCurrent.classList.toggle("active", excluded);
 }
 
+// 滑块/开关：拖动即时生效，无需点保存
 els.brightness.addEventListener("input", () => {
   els.brightnessVal.textContent = els.brightness.value;
+  applyLive();
 });
 els.contrast.addEventListener("input", () => {
   els.contrastVal.textContent = els.contrast.value;
+  applyLive();
 });
 els.invert.addEventListener("input", () => {
   els.invertVal.textContent = els.invert.value;
+  applyLive();
+});
+els.enabled.addEventListener("change", applyLive);
+els.excludeImages.addEventListener("change", applyLive);
+
+// 白名单折叠
+els.whitelistToggle.addEventListener("click", () => {
+  const collapsed = els.whitelistBody.classList.toggle("collapsed");
+  els.whitelistToggle.textContent = collapsed ? "▸" : "▾";
+  els.whitelistToggle.setAttribute("aria-expanded", String(!collapsed));
 });
 
 els.toggleCurrent.addEventListener("click", async () => {
@@ -102,6 +123,7 @@ els.toggleCurrent.addEventListener("click", async () => {
   }
   els.whitelist.value = list.join("\n");
   renderToggle(host);
+  applyLive();
 });
 
 els.save.addEventListener("click", saveAndApply);
