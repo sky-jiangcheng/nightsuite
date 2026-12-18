@@ -1,0 +1,620 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		06E83DC25EBFEF10F5B7386E /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBC90F32EA77D17998FC0CFB /* AppDelegate.swift */; };
+		18D0836DB586EBCD2D9F41E4 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = A4401F93E60A7427F25A70B0 /* content.js */; };
+		21C81FDC3E0546C96853CB61 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = B532F4FF36837015BDF7BA96 /* icons */; };
+		3B0FFEC699D1F98CC10EAA2D /* background in Resources */ = {isa = PBXBuildFile; fileRef = 2EB48E6CE595D5EE1FE2E325 /* background */; };
+		567F25111513F2756732A576 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = CF24EB17D5EB19254DA4931C /* content.js */; };
+		7C47D08901E1BC317D13EF9C /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 4163CFC3BCEF9BA70F24A520 /* manifest.json */; };
+		8A7F63024561B18C19AC91CA /* WarmNightExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C71BFD091A9E1A4F2D74EE8 /* WarmNightExtensionHandler.swift */; };
+		994AD269956472CB3BEE82C5 /* zh_CN in Resources */ = {isa = PBXBuildFile; fileRef = 25EF2AB6C9AD7489084E526E /* zh_CN */; };
+		9B222E583104A27D80A1C56A /* en in Resources */ = {isa = PBXBuildFile; fileRef = B15F19B25A0BE403BD6B8A15 /* en */; };
+		AAF5C241C860EEE85FC4878A /* DarkInvertExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 18282983B20ECBCA742D4D41 /* DarkInvertExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AF9828C169C634E472EFE98D /* background in Resources */ = {isa = PBXBuildFile; fileRef = 64F13C6FFEC11F705C3778AA /* background */; };
+		B16DD500802227AE7D1F12E4 /* content.css in Resources */ = {isa = PBXBuildFile; fileRef = 33EA72413711C697B2517F07 /* content.css */; };
+		B53342ABE9F308EBDC26B484 /* zh_CN in Resources */ = {isa = PBXBuildFile; fileRef = B2B49A662C738C9DE29C8BC0 /* zh_CN */; };
+		B90ADABF8D67C3FC0D6EB333 /* content.css in Resources */ = {isa = PBXBuildFile; fileRef = 05262415C5BC9045864697D2 /* content.css */; };
+		C65E7B216C4BEFD4D47A7E41 /* DarkInvertExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1DDAFC0F52715AB1C08FC45 /* DarkInvertExtensionHandler.swift */; };
+		CE125348ABFE5B64C8B0549D /* en in Resources */ = {isa = PBXBuildFile; fileRef = 62B1FC4ACEDEEE5FC22B3969 /* en */; };
+		D17E4C4720A15933C729AC00 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 210800712726F10AB44F50AE /* manifest.json */; };
+		D553FB91CC1765384F40E132 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = E61C66B4CFC2E478F246093C /* Main.storyboard */; };
+		DC1075ECFBB753ED6A3EBE8B /* popup in Resources */ = {isa = PBXBuildFile; fileRef = 4DFB8D8157399496C363597C /* popup */; };
+		DC40DED32B629AC7940EE6F9 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = EC73137592D27D16A0C25A36 /* icons */; };
+		DDA07EC0BAF59BAAADE2E1F9 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 902C91A26FD33971B070DEA8 /* main.swift */; };
+		E5B9C591B267FFC50063E0BC /* WarmNightExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BD4BB93A13A3D4371591D10F /* WarmNightExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F589F20B964F35E903F1FE18 /* popup in Resources */ = {isa = PBXBuildFile; fileRef = 40634CE749A7083F3A095C6F /* popup */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A7AF277DB85822BF89ED8F73 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 646A892567030DE062369960 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3FC77939F0EFAEDB32BAA02F;
+			remoteInfo = DarkInvertExtension;
+		};
+		BD728E5BBD4961D38317F2AE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 646A892567030DE062369960 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 85124FE08883CD5AED4A5081;
+			remoteInfo = WarmNightExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		03C0EF5B70104949A65E1235 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AAF5C241C860EEE85FC4878A /* DarkInvertExtension.appex in Embed Foundation Extensions */,
+				E5B9C591B267FFC50063E0BC /* WarmNightExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		05262415C5BC9045864697D2 /* content.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = content.css; sourceTree = "<group>"; };
+		18282983B20ECBCA742D4D41 /* DarkInvertExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DarkInvertExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		210800712726F10AB44F50AE /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		25EF2AB6C9AD7489084E526E /* zh_CN */ = {isa = PBXFileReference; lastKnownFileType = folder; name = zh_CN; path = "DarkInvert Extension/_locales/zh_CN"; sourceTree = SOURCE_ROOT; };
+		2DEF07EC57E58C40993B8DF1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		2EB48E6CE595D5EE1FE2E325 /* background */ = {isa = PBXFileReference; lastKnownFileType = folder; name = background; path = "DarkInvert Extension/background"; sourceTree = SOURCE_ROOT; };
+		33EA72413711C697B2517F07 /* content.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = content.css; sourceTree = "<group>"; };
+		40634CE749A7083F3A095C6F /* popup */ = {isa = PBXFileReference; lastKnownFileType = folder; name = popup; path = "WarmNight Extension/popup"; sourceTree = SOURCE_ROOT; };
+		4163CFC3BCEF9BA70F24A520 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		4DFB8D8157399496C363597C /* popup */ = {isa = PBXFileReference; lastKnownFileType = folder; name = popup; path = "DarkInvert Extension/popup"; sourceTree = SOURCE_ROOT; };
+		6082D268F67C3D892910A3F6 /* NightSuite.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NightSuite.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		62B1FC4ACEDEEE5FC22B3969 /* en */ = {isa = PBXFileReference; lastKnownFileType = folder; name = en; path = "WarmNight Extension/_locales/en"; sourceTree = SOURCE_ROOT; };
+		64F13C6FFEC11F705C3778AA /* background */ = {isa = PBXFileReference; lastKnownFileType = folder; name = background; path = "WarmNight Extension/background"; sourceTree = SOURCE_ROOT; };
+		6C71BFD091A9E1A4F2D74EE8 /* WarmNightExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WarmNightExtensionHandler.swift; sourceTree = "<group>"; };
+		902C91A26FD33971B070DEA8 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		A4401F93E60A7427F25A70B0 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = content.js; sourceTree = "<group>"; };
+		B15F19B25A0BE403BD6B8A15 /* en */ = {isa = PBXFileReference; lastKnownFileType = folder; name = en; path = "DarkInvert Extension/_locales/en"; sourceTree = SOURCE_ROOT; };
+		B1DDAFC0F52715AB1C08FC45 /* DarkInvertExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DarkInvertExtensionHandler.swift; sourceTree = "<group>"; };
+		B2B49A662C738C9DE29C8BC0 /* zh_CN */ = {isa = PBXFileReference; lastKnownFileType = folder; name = zh_CN; path = "WarmNight Extension/_locales/zh_CN"; sourceTree = SOURCE_ROOT; };
+		B532F4FF36837015BDF7BA96 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = "DarkInvert Extension/icons"; sourceTree = SOURCE_ROOT; };
+		BD4BB93A13A3D4371591D10F /* WarmNightExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WarmNightExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		CF24EB17D5EB19254DA4931C /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = content.js; sourceTree = "<group>"; };
+		E61C66B4CFC2E478F246093C /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
+		EC73137592D27D16A0C25A36 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = "WarmNight Extension/icons"; sourceTree = SOURCE_ROOT; };
+		FBC90F32EA77D17998FC0CFB /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2705C0325475F479B978614E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				18282983B20ECBCA742D4D41 /* DarkInvertExtension.appex */,
+				6082D268F67C3D892910A3F6 /* NightSuite.app */,
+				BD4BB93A13A3D4371591D10F /* WarmNightExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5DFD4DBCBBB35C7789E4B278 /* DarkInvert Extension */ = {
+			isa = PBXGroup;
+			children = (
+				05262415C5BC9045864697D2 /* content.css */,
+				CF24EB17D5EB19254DA4931C /* content.js */,
+				B1DDAFC0F52715AB1C08FC45 /* DarkInvertExtensionHandler.swift */,
+				4163CFC3BCEF9BA70F24A520 /* manifest.json */,
+			);
+			path = "DarkInvert Extension";
+			sourceTree = "<group>";
+		};
+		8EFA41C176DA0BA2B00EB729 /* NightSuite macOS */ = {
+			isa = PBXGroup;
+			children = (
+				FBC90F32EA77D17998FC0CFB /* AppDelegate.swift */,
+				2DEF07EC57E58C40993B8DF1 /* Info.plist */,
+				E61C66B4CFC2E478F246093C /* Main.storyboard */,
+				902C91A26FD33971B070DEA8 /* main.swift */,
+			);
+			path = "NightSuite macOS";
+			sourceTree = "<group>";
+		};
+		978DF455DB09E298A40CBB1A = {
+			isa = PBXGroup;
+			children = (
+				2EB48E6CE595D5EE1FE2E325 /* background */,
+				64F13C6FFEC11F705C3778AA /* background */,
+				B15F19B25A0BE403BD6B8A15 /* en */,
+				62B1FC4ACEDEEE5FC22B3969 /* en */,
+				B532F4FF36837015BDF7BA96 /* icons */,
+				EC73137592D27D16A0C25A36 /* icons */,
+				4DFB8D8157399496C363597C /* popup */,
+				40634CE749A7083F3A095C6F /* popup */,
+				25EF2AB6C9AD7489084E526E /* zh_CN */,
+				B2B49A662C738C9DE29C8BC0 /* zh_CN */,
+				5DFD4DBCBBB35C7789E4B278 /* DarkInvert Extension */,
+				8EFA41C176DA0BA2B00EB729 /* NightSuite macOS */,
+				AAA8062DBEED338A14E48117 /* WarmNight Extension */,
+				2705C0325475F479B978614E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AAA8062DBEED338A14E48117 /* WarmNight Extension */ = {
+			isa = PBXGroup;
+			children = (
+				33EA72413711C697B2517F07 /* content.css */,
+				A4401F93E60A7427F25A70B0 /* content.js */,
+				210800712726F10AB44F50AE /* manifest.json */,
+				6C71BFD091A9E1A4F2D74EE8 /* WarmNightExtensionHandler.swift */,
+			);
+			path = "WarmNight Extension";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3FC77939F0EFAEDB32BAA02F /* DarkInvertExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E00598E6A2008EB0A6F775A5 /* Build configuration list for PBXNativeTarget "DarkInvertExtension" */;
+			buildPhases = (
+				0D309059DC51FBEB6392C2F9 /* Sources */,
+				BF9BFFEB27B7DF31D980B236 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DarkInvertExtension;
+			packageProductDependencies = (
+			);
+			productName = DarkInvertExtension;
+			productReference = 18282983B20ECBCA742D4D41 /* DarkInvertExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		85124FE08883CD5AED4A5081 /* WarmNightExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FE8305B54D4796DB70574AEC /* Build configuration list for PBXNativeTarget "WarmNightExtension" */;
+			buildPhases = (
+				91776A58C02839D03D83B3FC /* Sources */,
+				0D533DFE79F39306F473BD85 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WarmNightExtension;
+			packageProductDependencies = (
+			);
+			productName = WarmNightExtension;
+			productReference = BD4BB93A13A3D4371591D10F /* WarmNightExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C608C9E8F17AB916BEB39399 /* NightSuite */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FCA33727D35605C1AC9BF9F2 /* Build configuration list for PBXNativeTarget "NightSuite" */;
+			buildPhases = (
+				472107F10BAD8C70D6EFCC22 /* Sources */,
+				4653E70F3C71742B65D39DA1 /* Resources */,
+				03C0EF5B70104949A65E1235 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E040D04FB6A4529C17DCC842 /* PBXTargetDependency */,
+				F827C7F7404812A84D46FB0F /* PBXTargetDependency */,
+			);
+			name = NightSuite;
+			packageProductDependencies = (
+			);
+			productName = NightSuite;
+			productReference = 6082D268F67C3D892910A3F6 /* NightSuite.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		646A892567030DE062369960 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3FC77939F0EFAEDB32BAA02F = {
+						ProvisioningStyle = Automatic;
+					};
+					85124FE08883CD5AED4A5081 = {
+						ProvisioningStyle = Automatic;
+					};
+					C608C9E8F17AB916BEB39399 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = E6B71039E55E91A216040B81 /* Build configuration list for PBXProject "NightSuite" */;
+			developmentRegion = zh_CN;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				zh_CN,
+			);
+			mainGroup = 978DF455DB09E298A40CBB1A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2705C0325475F479B978614E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C608C9E8F17AB916BEB39399 /* NightSuite */,
+				3FC77939F0EFAEDB32BAA02F /* DarkInvertExtension */,
+				85124FE08883CD5AED4A5081 /* WarmNightExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0D533DFE79F39306F473BD85 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AF9828C169C634E472EFE98D /* background in Resources */,
+				B16DD500802227AE7D1F12E4 /* content.css in Resources */,
+				18D0836DB586EBCD2D9F41E4 /* content.js in Resources */,
+				CE125348ABFE5B64C8B0549D /* en in Resources */,
+				DC40DED32B629AC7940EE6F9 /* icons in Resources */,
+				D17E4C4720A15933C729AC00 /* manifest.json in Resources */,
+				F589F20B964F35E903F1FE18 /* popup in Resources */,
+				B53342ABE9F308EBDC26B484 /* zh_CN in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4653E70F3C71742B65D39DA1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D553FB91CC1765384F40E132 /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BF9BFFEB27B7DF31D980B236 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3B0FFEC699D1F98CC10EAA2D /* background in Resources */,
+				B90ADABF8D67C3FC0D6EB333 /* content.css in Resources */,
+				567F25111513F2756732A576 /* content.js in Resources */,
+				9B222E583104A27D80A1C56A /* en in Resources */,
+				21C81FDC3E0546C96853CB61 /* icons in Resources */,
+				7C47D08901E1BC317D13EF9C /* manifest.json in Resources */,
+				DC1075ECFBB753ED6A3EBE8B /* popup in Resources */,
+				994AD269956472CB3BEE82C5 /* zh_CN in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0D309059DC51FBEB6392C2F9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C65E7B216C4BEFD4D47A7E41 /* DarkInvertExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		472107F10BAD8C70D6EFCC22 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				06E83DC25EBFEF10F5B7386E /* AppDelegate.swift in Sources */,
+				DDA07EC0BAF59BAAADE2E1F9 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91776A58C02839D03D83B3FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A7F63024561B18C19AC91CA /* WarmNightExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E040D04FB6A4529C17DCC842 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3FC77939F0EFAEDB32BAA02F /* DarkInvertExtension */;
+			targetProxy = A7AF277DB85822BF89ED8F73 /* PBXContainerItemProxy */;
+		};
+		F827C7F7404812A84D46FB0F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 85124FE08883CD5AED4A5081 /* WarmNightExtension */;
+			targetProxy = BD728E5BBD4961D38317F2AE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		32EF4E377E930B1622096D86 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "NightSuite macOS/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.nightsuite;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		3D8A64B6995362B8725F783A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		7EA45ED929D4260785901DF7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "WarmNight Extension/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				OTHER_LDFLAGS = "-framework SafariServices";
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.nightsuite.warmnight;
+				PRODUCT_NAME = WarmNightExtension;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		BF47FA411C57AE1A90CE5EAA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "NightSuite macOS/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.nightsuite;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		BF8E5B572978EEBEC498ED12 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CFCE9839645E0627C23CA5E5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "DarkInvert Extension/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				OTHER_LDFLAGS = "-framework SafariServices";
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.nightsuite.darkinvert;
+				PRODUCT_NAME = DarkInvertExtension;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		E703F18E87BF83457E363E65 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "WarmNight Extension/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				OTHER_LDFLAGS = "-framework SafariServices";
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.nightsuite.warmnight;
+				PRODUCT_NAME = WarmNightExtension;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		FC462B2C1F16DC64BE606B42 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "DarkInvert Extension/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				OTHER_LDFLAGS = "-framework SafariServices";
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.nightsuite.darkinvert;
+				PRODUCT_NAME = DarkInvertExtension;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E00598E6A2008EB0A6F775A5 /* Build configuration list for PBXNativeTarget "DarkInvertExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FC462B2C1F16DC64BE606B42 /* Debug */,
+				CFCE9839645E0627C23CA5E5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E6B71039E55E91A216040B81 /* Build configuration list for PBXProject "NightSuite" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BF8E5B572978EEBEC498ED12 /* Debug */,
+				3D8A64B6995362B8725F783A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FCA33727D35605C1AC9BF9F2 /* Build configuration list for PBXNativeTarget "NightSuite" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BF47FA411C57AE1A90CE5EAA /* Debug */,
+				32EF4E377E930B1622096D86 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FE8305B54D4796DB70574AEC /* Build configuration list for PBXNativeTarget "WarmNightExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E703F18E87BF83457E363E65 /* Debug */,
+				7EA45ED929D4260785901DF7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 646A892567030DE062369960 /* Project object */;
+}

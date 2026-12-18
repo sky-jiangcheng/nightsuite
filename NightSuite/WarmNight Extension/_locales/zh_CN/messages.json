@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Warm Night 暖色夜览",
+    "description": "扩展名称"
+  },
+  "extDesc": {
+    "message": "暖色夜览：不反色，叠加暖黄/琥珀滤镜，按时间段自动切换冷暖色温，适合睡前阅读。",
+    "description": "扩展描述"
+  }
+}

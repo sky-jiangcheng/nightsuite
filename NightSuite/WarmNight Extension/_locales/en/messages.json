@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Warm Night",
+    "description": "Extension name"
+  },
+  "extDesc": {
+    "message": "Warm night filter: no inversion, amber tint with schedule-based warm/cool switching, ideal for late reading.",
+    "description": "Extension description"
+  }
+}

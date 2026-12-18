@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Warm Night</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>🌅 Warm Night</h1>
+    <label class="switch">
+      <input type="checkbox" id="enabled" />
+      <span>启用</span>
+    </label>
+  </header>
+
+  <label class="check">
+    <input type="checkbox" id="autoSchedule" />
+    按时间段自动切换（夜间自动加暖）
+  </label>
+
+  <section class="row times">
+    <label>夜间开始 <input type="time" id="nightStart" /></label>
+    <label>夜间结束 <input type="time" id="nightEnd" /></label>
+  </section>
+
+  <section class="row">
+    <label>暖色强度 <output id="warmthVal">60</output>%</label>
+    <input type="range" id="warmth" min="0" max="100" step="1" />
+  </section>
+
+  <section class="row">
+    <label>亮度 <output id="brightnessVal">100</output>%</label>
+    <input type="range" id="brightness" min="60" max="130" step="1" />
+  </section>
+
+  <section class="row">
+    <label>暖色蒙层 <output id="tintAlphaVal">18</output>%</label>
+    <input type="range" id="tintAlpha" min="0" max="60" step="1" />
+  </section>
+
+  <section class="whitelist">
+    <h2>站点白名单</h2>
+    <p class="hint">命中的域名不加暖色，每行一个</p>
+    <textarea id="whitelist" rows="3" placeholder="example.com"></textarea>
+    <div class="actions">
+      <button id="toggleCurrent" type="button">加入当前站点</button>
+      <button id="save" type="button" class="primary">保存并应用</button>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

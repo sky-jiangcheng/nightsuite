@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Dark Invert",
+    "description": "Extension name"
+  },
+  "extDesc": {
+    "message": "Global dark inversion: invert the page, re-invert images and videos, tune brightness/contrast, per-site whitelist.",
+    "description": "Extension description"
+  }
+}

@@ -1,0 +1,85 @@
+* { box-sizing: border-box; }
+
+body {
+  width: 280px;
+  margin: 0;
+  padding: 14px;
+  font: 13px/1.5 -apple-system, "PingFang SC", sans-serif;
+  color: #1d1d1f;
+  background: #f5f5f7;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+h1 { font-size: 15px; margin: 0; }
+
+.switch { display: flex; align-items: center; gap: 6px; }
+.switch input { accent-color: #34c759; }
+
+.row { margin-bottom: 10px; }
+.row label { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.row output { color: #666; }
+
+input[type="range"] { width: 100%; accent-color: #5856d6; }
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0;
+}
+.check input { accent-color: #5856d6; }
+
+.whitelist h2 { font-size: 13px; margin: 12px 0 4px; }
+.hint { color: #888; margin: 0 0 6px; }
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  padding: 8px;
+  font: 12px/1.4 monospace;
+  background: #fff;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  justify-content: flex-end;
+}
+
+button {
+  border: 1px solid #d2d2d7;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: 12px -apple-system, sans-serif;
+  cursor: pointer;
+}
+button.primary { background: #5856d6; color: #fff; border-color: #5856d6; }
+button.active { background: #5856d6; color: #fff; border-color: #5856d6; }
+button:disabled { opacity: 0.5; cursor: default; }
+button:hover { opacity: 0.85; }
+
+/* 跟随系统深色模式 */
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #f2f2f7;
+    background: #1c1c1e;
+  }
+  .row output, .hint { color: #98989f; }
+  textarea {
+    background: #2c2c2e;
+    border-color: #48484a;
+    color: #f2f2f7;
+  }
+  button { background: #2c2c2e; border-color: #48484a; color: #f2f2f7; }
+  button.primary, button.active { background: #5856d6; border-color: #5856d6; color: #fff; }
+}

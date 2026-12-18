@@ -1,0 +1,91 @@
+## NightSuite XcodeGen 工程描述
+## 生成命令：xcodegen generate
+## 结构：一个 macOS 容器 App + 两个 Safari Web Extension Target
+
+name: NightSuite
+
+options:
+  bundleIdPrefix: com.example.nightsuite
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: zh_CN
+
+targets:
+  NightSuite:
+    type: application
+    platform: macOS
+    sources:
+      - NightSuite macOS
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.nightsuite
+      INFOPLIST_FILE: NightSuite macOS/Info.plist
+      CODE_SIGN_STYLE: Automatic
+      ENABLE_APP_SANDBOX: YES
+      ENABLE_HARDENED_RUNTIME: YES
+    dependencies:
+      - target: DarkInvertExtension
+      - target: WarmNightExtension
+
+  DarkInvertExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      # 根目录文件（manifest/content 等），排除子目录与 Info.plist
+      - path: DarkInvert Extension
+        excludes:
+          - Info.plist
+          - "**/*"
+      - path: DarkInvert Extension/manifest.json
+      - path: DarkInvert Extension/content.js
+      - path: DarkInvert Extension/content.css
+      - path: DarkInvert Extension/DarkInvertExtensionHandler.swift
+      # 子目录作为文件夹引用，保留目录结构
+      - path: DarkInvert Extension/icons
+        type: folder
+      - path: DarkInvert Extension/background
+        type: folder
+      - path: DarkInvert Extension/popup
+        type: folder
+      - path: DarkInvert Extension/_locales/en
+        type: folder
+      - path: DarkInvert Extension/_locales/zh_CN
+        type: folder
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.nightsuite.darkinvert
+      INFOPLIST_FILE: DarkInvert Extension/Info.plist
+      PRODUCT_NAME: DarkInvertExtension
+      CODE_SIGN_STYLE: Automatic
+      ENABLE_APP_SANDBOX: YES
+      ENABLE_HARDENED_RUNTIME: YES
+      OTHER_LDFLAGS: -framework SafariServices
+
+  WarmNightExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: WarmNight Extension
+        excludes:
+          - Info.plist
+          - "**/*"
+      - path: WarmNight Extension/manifest.json
+      - path: WarmNight Extension/content.js
+      - path: WarmNight Extension/content.css
+      - path: WarmNight Extension/WarmNightExtensionHandler.swift
+      - path: WarmNight Extension/icons
+        type: folder
+      - path: WarmNight Extension/background
+        type: folder
+      - path: WarmNight Extension/popup
+        type: folder
+      - path: WarmNight Extension/_locales/en
+        type: folder
+      - path: WarmNight Extension/_locales/zh_CN
+        type: folder
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.nightsuite.warmnight
+      INFOPLIST_FILE: WarmNight Extension/Info.plist
+      PRODUCT_NAME: WarmNightExtension
+      CODE_SIGN_STYLE: Automatic
+      ENABLE_APP_SANDBOX: YES
+      ENABLE_HARDENED_RUNTIME: YES
+      OTHER_LDFLAGS: -framework SafariServices

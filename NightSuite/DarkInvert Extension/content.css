@@ -1,0 +1,4 @@
+/* Dark Invert：注入到页面的基础样式，实际滤镜值由 content.js 写入 CSS 变量 */
+#__dark-invert-root {
+  /* 占位，避免页面无变量时被覆盖 */
+}

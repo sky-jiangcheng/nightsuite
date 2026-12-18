@@ -1,0 +1,16 @@
+# Xcode / 构建产物
+NightSuite/NightSuite.xcodeproj/xcuserdata/
+NightSuite/NightSuite.xcodeproj/xcshareddata/
+NightSuite/*.xcuserstate
+build/
+DerivedData/
+*.xcarchive
+*.dSYM
+
+# 系统杂项
+.DS_Store
+*.swp
+*.log
+
+# 临时/本地预览
+/tmp/

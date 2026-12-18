@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>夜间模式测试页</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font: 16px/1.7 -apple-system, "PingFang SC", sans-serif;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      max-width: 860px;
+    }
+    h1 { font-size: 26px; margin: 0 0 8px; }
+    p.lead { color: #555; margin: 0 0 24px; }
+    section {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+    h2 { font-size: 17px; margin: 0 0 10px; }
+    .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+    .swatch { width: 90px; height: 90px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; }
+    .red { background: #d7263d; }
+    .blue { background: #2b6cb0; }
+    .green { background: #2f855a; }
+    .yellow { background: #ecc94b; color: #222; }
+    .dark { background: #1a202c; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+    .card h3 { margin: 0 0 6px; font-size: 14px; }
+    .card p { margin: 0; font-size: 13px; color: #555; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border-bottom: 1px solid #eee; padding: 8px 10px; text-align: left; }
+    th { color: #666; }
+    .img-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .img-row figure { margin: 0; }
+    .img-row svg, .img-row div { border-radius: 10px; }
+    code { background: #edf2f7; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    a { color: #2b6cb0; }
+  </style>
+</head>
+<body>
+  <h1>夜间模式测试页 🌙</h1>
+  <p class="lead">这一页用来对比反色 / 暖色扩展的实际效果：包含文字、彩色色块、图片占位、表格和卡片布局。</p>
+
+  <section>
+    <h2>文字与段落</h2>
+    <p>这是一段正文示例，用于检查反色或暖色滤镜下文字对比度是否清晰。<code>行内代码</code>、<a href="#">链接</a> 与普通文字应保持可辨认。</p>
+    <p>第二段补充：扩展只改网页内容，不会改动 Safari 地址栏与标签栏。遇到深色站点可在 popup 白名单里排除当前域名。</p>
+  </section>
+
+  <section>
+    <h2>彩色色块（检查反色后颜色是否发灰）</h2>
+    <div class="swatches">
+      <div class="swatch red">红</div>
+      <div class="swatch blue">蓝</div>
+      <div class="swatch green">绿</div>
+      <div class="swatch yellow">黄</div>
+      <div class="swatch dark">深</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>卡片布局</h2>
+    <div class="grid">
+      <div class="card"><h3>卡片一</h3><p>标题与正文层级，检查背景反色后是否仍可读。</p></div>
+      <div class="card"><h3>卡片二</h3><p>边框、圆角与阴影在滤镜下的表现。</p></div>
+      <div class="card"><h3>卡片三</h3><p>对比留白和文字间距是否被压缩。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>表格</h2>
+    <table>
+      <thead><tr><th>项目</th><th>亮度</th><th>对比度</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>Dark Invert</td><td>100%</td><td>100%</td><td>整体反色 + 图片二次反色</td></tr>
+        <tr><td>Warm Night</td><td>100%</td><td>—</td><td>暖色滤镜 + 蒙层，按时段切换</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>图形 / 图片占位（检查二次反色）</h2>
+    <div class="img-row">
+      <svg width="140" height="100" viewBox="0 0 140 100">
+        <rect width="140" height="100" fill="#3182ce"/>
+        <circle cx="70" cy="50" r="28" fill="#f6e05e"/>
+      </svg>
+      <div style="width:140px;height:100px;background:linear-gradient(135deg,#d7263d,#2b6cb0);"></div>
+      <div style="width:140px;height:100px;background:repeating-linear-gradient(45deg,#2f855a,#2f855a 12px,#fff 12px,#fff 24px);"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>本地预览方式</h2>
+    <p>在本目录启动一个静态服务器即可打开：</p>
+    <p><code>python3 -m http.server 8080</code>，然后访问 <a href="http://localhost:8080/">http://localhost:8080/</a></p>
+  </section>
+</body>
+</html>

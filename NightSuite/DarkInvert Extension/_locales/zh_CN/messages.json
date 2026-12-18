@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Dark Invert 夜间反色",
+    "description": "扩展名称"
+  },
+  "extDesc": {
+    "message": "全局反色夜间模式：网页整体反色，图片/视频二次反色，可调亮度对比度，支持站点白名单。",
+    "description": "扩展描述"
+  }
+}
