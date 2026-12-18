@@ -121,6 +121,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
             header.leadingAnchor.constraint(equalTo: content.leadingAnchor),
             header.trailingAnchor.constraint(equalTo: content.trailingAnchor),
+            header.topAnchor.constraint(equalTo: content.topAnchor, constant: 24),
+            header.bottomAnchor.constraint(equalTo: darkCard.topAnchor, constant: -8),
 
             darkCard.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: pad),
             darkCard.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -pad),
