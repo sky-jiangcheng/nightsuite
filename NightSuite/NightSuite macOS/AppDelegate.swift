@@ -80,22 +80,23 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let stepsCard = makeStepsCard()
         content.addArrangedSubview(stepsCard)
 
-        // MARK: 按钮行
+        // MARK: 按钮行（两个等宽撑满，居中对齐，不再偏左）
         let buttonRow = NSStackView()
         buttonRow.orientation = .horizontal
         buttonRow.spacing = 12
         buttonRow.alignment = .centerY
+        buttonRow.distribution = .fillEqually
         buttonRow.translatesAutoresizingMaskIntoConstraints = false
 
-        let openSettingsButton = NSButton(title: "打开 Safari 扩展设置", target: self,
-                                          action: #selector(openSafariExtensionSettings(_:)))
-        openSettingsButton.bezelStyle = .rounded
+        let openSettingsButton = makeActionButton(title: "打开 Safari 扩展设置", primary: true)
+        openSettingsButton.target = self
+        openSettingsButton.action = #selector(openSafariExtensionSettings(_:))
         openSettingsButton.keyEquivalent = "\r"
-        openSettingsButton.font = NSFont.systemFont(ofSize: 14, weight: .semibold)
 
-        let openSafariButton = NSButton(title: "打开 Safari", target: self,
-                                         action: #selector(openSafariApp(_:)))
-        openSafariButton.bezelStyle = .rounded
+        let openSafariButton = makeActionButton(title: "打开 Safari", primary: false)
+        openSafariButton.target = self
+        openSafariButton.action = #selector(openSafariApp(_:))
+
         buttonRow.addArrangedSubview(openSettingsButton)
         buttonRow.addArrangedSubview(openSafariButton)
         content.addArrangedSubview(buttonRow)
@@ -128,7 +129,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             stepsCard.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: pad),
             stepsCard.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -pad),
 
-            buttonRow.topAnchor.constraint(equalTo: stepsCard.bottomAnchor, constant: 6),
+            buttonRow.topAnchor.constraint(equalTo: stepsCard.bottomAnchor, constant: 14),
+            buttonRow.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: pad),
+            buttonRow.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -pad),
             footer.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: pad),
             footer.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -pad),
             footer.bottomAnchor.constraint(equalTo: content.bottomAnchor, constant: -16)
@@ -143,20 +146,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let box = NSView()
         box.translatesAutoresizingMaskIntoConstraints = false
 
-        let badge = NSView()
-        badge.wantsLayer = true
-        badge.layer?.backgroundColor = cardBg.cgColor
-        badge.layer?.borderColor = cardBorder.cgColor
-        badge.layer?.borderWidth = 1
-        badge.layer?.cornerRadius = 12
-        badge.translatesAutoresizingMaskIntoConstraints = false
-        let badgeGlyph = NSTextField(labelWithString: "🌙")
-        badgeGlyph.font = NSFont.systemFont(ofSize: 22)
-        badgeGlyph.translatesAutoresizingMaskIntoConstraints = false
-        badge.addSubview(badgeGlyph)
+        let logoView = NSImageView()
+        logoView.image = NSImage(named: "BrandMark")
+        logoView.imageScaling = .scaleProportionallyUpOrDown
+        logoView.translatesAutoresizingMaskIntoConstraints = false
+        logoView.setContentHuggingPriority(.required, for: .horizontal)
+        logoView.setContentHuggingPriority(.required, for: .vertical)
 
         let title = NSTextField(labelWithString: "NightSuite")
-        title.font = NSFont.boldSystemFont(ofSize: 22)
+        title.font = NSFont.boldSystemFont(ofSize: 23)
         title.textColor = titleColor
         title.translatesAutoresizingMaskIntoConstraints = false
 
@@ -165,24 +163,29 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         subtitle.textColor = bodyColor
         subtitle.translatesAutoresizingMaskIntoConstraints = false
 
-        box.addSubview(badge)
-        box.addSubview(title)
-        box.addSubview(subtitle)
+        let textStack = NSStackView()
+        textStack.orientation = .vertical
+        textStack.alignment = .leading
+        textStack.spacing = 4
+        textStack.translatesAutoresizingMaskIntoConstraints = false
+        textStack.addArrangedSubview(title)
+        textStack.addArrangedSubview(subtitle)
+
+        box.addSubview(logoView)
+        box.addSubview(textStack)
 
         NSLayoutConstraint.activate([
-            badge.leadingAnchor.constraint(equalTo: box.leadingAnchor),
-            badge.centerYAnchor.constraint(equalTo: box.centerYAnchor),
-            badge.widthAnchor.constraint(equalToConstant: 46),
-            badge.heightAnchor.constraint(equalToConstant: 46),
-            badgeGlyph.centerXAnchor.constraint(equalTo: badge.centerXAnchor),
-            badgeGlyph.centerYAnchor.constraint(equalTo: badge.centerYAnchor),
+            logoView.leadingAnchor.constraint(equalTo: box.leadingAnchor),
+            logoView.centerYAnchor.constraint(equalTo: box.centerYAnchor),
+            logoView.widthAnchor.constraint(equalToConstant: 52),
+            logoView.heightAnchor.constraint(equalToConstant: 52),
 
-            title.leadingAnchor.constraint(equalTo: badge.trailingAnchor, constant: 14),
-            title.topAnchor.constraint(equalTo: box.topAnchor, constant: 6),
-            subtitle.leadingAnchor.constraint(equalTo: title.leadingAnchor),
-            subtitle.topAnchor.constraint(equalTo: title.bottomAnchor, constant: 3),
-            subtitle.trailingAnchor.constraint(equalTo: box.trailingAnchor),
-            subtitle.bottomAnchor.constraint(equalTo: box.bottomAnchor, constant: -6)
+            textStack.leadingAnchor.constraint(equalTo: logoView.trailingAnchor, constant: 16),
+            textStack.trailingAnchor.constraint(equalTo: box.trailingAnchor),
+            textStack.centerYAnchor.constraint(equalTo: box.centerYAnchor),
+
+            box.topAnchor.constraint(equalTo: logoView.topAnchor),
+            box.bottomAnchor.constraint(equalTo: logoView.bottomAnchor)
         ])
         return box
     }
@@ -285,8 +288,24 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         return card
     }
 
-    private func makeNumberBadge(_ num: String) -> NSView {
-        let badge = NSView()
+    // 主按钮：系统强调色实心；次按钮：描边浅底
+    private func makeActionButton(title: String, primary: Bool) -> NSButton {
+        let button = NSButton(title: title, target: nil, action: nil)
+        button.bezelStyle = .rounded
+        button.font = NSFont.systemFont(ofSize: 13.5, weight: .semibold)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.heightAnchor.constraint(equalToConstant: 38).isActive = true
+        button.isBordered = true
+        if primary {
+            button.bezelColor = .controlAccentColor
+            button.contentTintColor = .white
+        } else {
+            button.contentTintColor = titleColor
+        }
+        return button
+    }
+
+    private func makeNumberBadge(_ num: String) -> NSView {        let badge = NSView()
         badge.wantsLayer = true
         badge.layer?.backgroundColor = accent.cgColor
         badge.layer?.cornerRadius = 10
