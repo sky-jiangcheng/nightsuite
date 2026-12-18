@@ -7,53 +7,70 @@
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
-  <header>
-    <h1>🌙 Dark Invert</h1>
-    <label class="switch">
+  <header class="hero">
+    <div class="hero-title">
+      <span class="hero-badge">🌙</span>
+      <div>
+        <h1>Dark Invert</h1>
+        <p>整页反色，夜间更护眼</p>
+      </div>
+    </div>
+    <label class="switch" title="启用 / 停用">
       <input type="checkbox" id="enabled" />
-      <span>启用</span>
+      <span class="slider"></span>
     </label>
   </header>
 
-  <section class="group">
-    <h2>画面调节</h2>
-    <div class="row">
-      <label>亮度 <output id="brightnessVal">100</output>%</label>
-      <input type="range" id="brightness" min="60" max="130" step="1" />
-    </div>
-    <div class="row">
-      <label>对比度 <output id="contrastVal">100</output>%</label>
-      <input type="range" id="contrast" min="60" max="150" step="1" />
-    </div>
-    <div class="row">
-      <label>反色强度 <output id="invertVal">100</output>%</label>
-      <input type="range" id="invert" min="0" max="100" step="1" />
-    </div>
-    <label class="check">
-      <input type="checkbox" id="excludeImages" />
-      图片/视频二次反色（避免颜色发灰）
-    </label>
-  </section>
-
-  <section class="group">
-    <h2>
-      站点白名单
-      <button id="whitelistToggle" type="button" class="chevron" aria-expanded="false">▾</button>
-    </h2>
-    <div id="whitelistBody" class="whitelist-body">
-      <p class="hint">命中的域名不反色，每行一个，例如 example.com</p>
-      <textarea id="whitelist" rows="4" placeholder="example.com&#10;mail.example.com"></textarea>
-      <div class="actions">
-        <button id="toggleCurrent" type="button">加入当前站点</button>
-        <button id="save" type="button" class="primary">保存并应用</button>
+  <main class="panel">
+    <section class="card">
+      <h2>画面调节</h2>
+      <div class="row">
+        <div class="row-head">
+          <label for="brightness">亮度</label>
+          <output id="brightnessVal">100</output>
+        </div>
+        <input type="range" id="brightness" min="60" max="130" step="1" />
       </div>
-    </div>
-  </section>
+      <div class="row">
+        <div class="row-head">
+          <label for="contrast">对比度</label>
+          <output id="contrastVal">100</output>
+        </div>
+        <input type="range" id="contrast" min="60" max="150" step="1" />
+      </div>
+      <div class="row">
+        <div class="row-head">
+          <label for="invert">反色强度</label>
+          <output id="invertVal">100</output>
+        </div>
+        <input type="range" id="invert" min="0" max="100" step="1" />
+      </div>
+      <label class="check">
+        <input type="checkbox" id="excludeImages" />
+        <span>图片 / 视频二次反色，避免颜色发灰</span>
+      </label>
+    </section>
+
+    <section class="card">
+      <button class="card-head" id="whitelistToggle" type="button" aria-expanded="false">
+        <span>站点白名单</span>
+        <span class="chevron">▾</span>
+      </button>
+      <div id="whitelistBody" class="whitelist-body">
+        <p class="hint">命中的域名不反色，每行一个</p>
+        <textarea id="whitelist" rows="4" placeholder="example.com&#10;mail.example.com"></textarea>
+        <div class="actions">
+          <button id="toggleCurrent" type="button">加入当前站点</button>
+          <button id="save" type="button" class="primary">保存并应用</button>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="help">
     <details>
       <summary>找不到图标或开关？</summary>
-      <p>• 图标收在地址栏右侧的溢出菜单（拼图/⊟）里，点开即可看到。<br />
+      <p>• 图标收在地址栏右侧的溢出菜单（拼图 / ⊟）里，点开即可看到。<br />
          • 也可在 Safari 菜单「显示 → 自定工具栏」把图标拖到工具栏。<br />
          • 若列表里没有本扩展，请到 Safari「设置 → 扩展」勾选启用。</p>
     </details>
