@@ -146,8 +146,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let box = NSView()
         box.translatesAutoresizingMaskIntoConstraints = false
 
-        // 钻石切面品牌标识（原生绘制，多分辨率锐利）
-        let logoView = DiamondMarkView()
+        // 原品牌图（深蓝满底圆角），无额外描边 / 白衬底
+        let logoView = NSImageView()
+        logoView.image = NSImage(named: "BrandMark")
+        logoView.imageScaling = .scaleProportionallyUpOrDown
+        logoView.wantsLayer = true
+        logoView.layer?.cornerRadius = 16
+        logoView.layer?.masksToBounds = true
+        logoView.layer?.borderWidth = 0
         logoView.translatesAutoresizingMaskIntoConstraints = false
         logoView.setContentHuggingPriority(.required, for: .horizontal)
         logoView.setContentHuggingPriority(.required, for: .vertical)
@@ -342,103 +348,5 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         if FileManager.default.fileExists(atPath: safariUrl.path) {
             NSWorkspace.shared.openApplication(at: safariUrl, configuration: NSWorkspace.OpenConfiguration())
         }
-    }
-}
-
-/// 刻面钻石多边形品牌标识：顶部三角台面 + 底部尖端，分冷蓝 / 暖金切面，中央嵌弯月与星点。
-/// 全部用贝塞尔路径在后台 @2x 画布绘制，多分辨率锐利、不依赖位图资源。
-final class DiamondMarkView: NSView {
-
-    override init(frame frameRect: NSRect) {
-        super.init(frame: frameRect)
-        wantsLayer = true
-        layer?.backgroundColor = .clear
-    }
-    required init?(coder: NSCoder) {
-        super.init(coder: coder)
-        wantsLayer = true
-        layer?.backgroundColor = .clear
-    }
-
-    override var intrinsicContentSize: NSSize { NSSize(width: 72, height: 72) }
-
-    override func draw(_ dirtyRect: NSRect) {
-        guard let ctx = NSGraphicsContext.current?.cgContext else { return }
-        let box = bounds
-        let pad: CGFloat = 12
-        let f = NSRect(x: pad, y: pad, width: box.width - pad * 2, height: box.height - pad * 2)
-
-        // 外形轮廓：顶部宽台面，向下收束成尖端（标准钻石刻面比例）
-        let topL = NSPoint(x: f.minX + f.width * 0.14, y: f.maxY)
-        let topR = NSPoint(x: f.maxX - f.width * 0.14, y: f.maxY)
-        let girdleL = NSPoint(x: f.minX, y: f.minY + f.height * 0.52)
-        let girdleR = NSPoint(x: f.maxX, y: f.minY + f.height * 0.52)
-        let tip = NSPoint(x: f.midX, y: f.minY)
-        let midL = NSPoint(x: f.minX + f.width * 0.20, y: f.minY + f.height * 0.26)
-        let midR = NSPoint(x: f.maxX - f.width * 0.20, y: f.minY + f.height * 0.26)
-
-        // 切面颜色：冷钢蓝为主，右下一抹暖金呼应暖光
-        let facetDark = NSColor(red: 0.16, green: 0.24, blue: 0.36, alpha: 1)
-        let facetMid  = NSColor(red: 0.30, green: 0.44, blue: 0.60, alpha: 1)
-        let facetLight = NSColor(red: 0.52, green: 0.66, blue: 0.80, alpha: 1)
-        let facetGold = NSColor(red: 0.80, green: 0.64, blue: 0.34, alpha: 1)
-        let facetGoldD = NSColor(red: 0.62, green: 0.48, blue: 0.26, alpha: 1)
-
-        // 上半部（台面冠部）：左、中、右三块切面
-        drawTriangle(ctx, a: topL, b: topR, c: girdleL, fill: facetDark)
-        drawTriangle(ctx, a: topR, b: girdleR, c: girdleL, fill: facetMid)
-        drawTriangle(ctx, a: topL, b: girdleL, c: girdleR, fill: facetLight)
-
-        // 下半部（亭部）：从腰棱到尖端的刻面
-        drawTriangle(ctx, a: girdleL, b: midL, c: tip, fill: facetDark)
-        drawQuad(ctx, a: girdleL, b: girdleR, c: midR, d: midL, fill: facetMid)
-        drawTriangle(ctx, a: girdleR, b: midR, c: tip, fill: facetGold)
-        drawTriangle(ctx, a: midL, b: tip, c: midR, fill: facetGoldD)
-
-        // 轮廓描边：细线冷光
-        let outline = NSBezierPath()
-        outline.move(to: topL)
-        outline.line(to: topR)
-        outline.line(to: girdleR)
-        outline.line(to: tip)
-        outline.line(to: girdleL)
-        outline.close()
-        facetLight.withAlphaComponent(0.55).setStroke()
-        outline.lineWidth = 1.2
-        outline.stroke()
-
-        // 右上角弯月（夜间意象，点缀在轮廓外上方留白处，不压切面）
-        let moonR = f.width * 0.11
-        let moonCx = f.maxX - f.width * 0.16
-        let moonCy = f.minY + f.height * 0.90
-        let moon = NSBezierPath()
-        moon.appendArc(withCenter: NSPoint(x: moonCx, y: moonCy), radius: moonR,
-                       startAngle: 50, endAngle: 310, clockwise: false)
-        let inner = NSBezierPath()
-        inner.appendArc(withCenter: NSPoint(x: moonCx + moonR * 0.30, y: moonCy + moonR * 0.12),
-                        radius: moonR * 0.76, startAngle: 310, endAngle: 50, clockwise: true)
-        moon.append(inner)
-        moon.close()
-        NSColor(red: 0.95, green: 0.97, blue: 1.0, alpha: 0.96).setFill()
-        moon.fill()
-
-        // 左上星点
-        let star = NSBezierPath()
-        let starP = NSPoint(x: f.minX + f.width * 0.16, y: f.minY + f.height * 0.86)
-        star.appendArc(withCenter: starP, radius: f.width * 0.032, startAngle: 0, endAngle: 360, clockwise: true)
-        NSColor(red: 1.0, green: 0.90, blue: 0.62, alpha: 0.95).setFill()
-        star.fill()
-    }
-
-    private func drawTriangle(_ ctx: CGContext, a: NSPoint, b: NSPoint, c: NSPoint, fill: NSColor) {
-        let p = NSBezierPath()
-        p.move(to: a); p.line(to: b); p.line(to: c); p.close()
-        fill.setFill(); p.fill()
-    }
-
-    private func drawQuad(_ ctx: CGContext, a: NSPoint, b: NSPoint, c: NSPoint, d: NSPoint, fill: NSColor) {
-        let p = NSBezierPath()
-        p.move(to: a); p.line(to: b); p.line(to: c); p.line(to: d); p.close()
-        fill.setFill(); p.fill()
     }
 }
